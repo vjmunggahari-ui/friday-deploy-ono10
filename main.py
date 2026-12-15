@@ -25,6 +25,12 @@ def main() -> None:
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.txt")
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(LINE + "\n")
+    # Read-back self-check: the file on disk must be exactly the one line.
+    with open(path, "r", encoding="utf-8", newline="") as fh:
+        written = fh.read()
+    assert written == LINE + "\n", "entry.txt does not match LINE"
+    assert written.count("\n") == 1 and "\n" not in written[:-1], "not a single line"
+    assert 1 <= len(LINE) <= 140, "line length out of range"
     print(LINE)
 
 
